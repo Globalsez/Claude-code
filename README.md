@@ -1,7 +1,7 @@
 # Apostille Seychelles
 
 Marketing and enquiry site for **Apostille Seychelles**, a service of **Victoria Law Firm**
-(Victoria, Mahé, Republic of Seychelles).
+(Eden House, Eden Island, Republic of Seychelles).
 
 Static HTML, CSS and JavaScript. No framework, no dependencies, no server required.
 
@@ -9,30 +9,30 @@ Static HTML, CSS and JavaScript. No framework, no dependencies, no server requir
 
 ## Before it goes live
 
-Everything you need to change lives in **one file: `site.config.json`**. Search it for `TODO`.
-There are four things outstanding:
+Prices (USD 250 per document, flat), WhatsApp (+248 2 515 565), PayPal (PayPal.Me handle
+`victorialawfirm`) and the office address are all set in **`site.config.json`**. Two things are
+outstanding, and both are for the firm to settle:
 
 | What | Where in `site.config.json` | Notes |
 |---|---|---|
-| **Prices** | `services[].price` | Currently `null`, which renders as "Price on request". Replace each `null` with a number, e.g. `250`. |
-| **WhatsApp number** | `contact.whatsapp` | International format, digits only, e.g. `2482512345`. Also set `contact.whatsappDisplay`. |
-| **PayPal** | `paypal.payPalMeHandle` | The PayPal.Me handle for the Victoria Law Firm account. See "Payments" below. |
-| **Email / phone / address** | `contact.*` | Used in the footer, the contact page and the structured data. |
+| **Confirm the PayPal link** | `paypal.payPalMeHandle` | Not yet verified. Click one "Pay $250.00 with PayPal" button on the pricing page and check that the PayPal page names the firm's own account. |
+| **Decide on an email address** | `contact.email` | Unset (`TODO_EMAIL`). If one is published it appears in the footer, on the contact page and in the structured data. If not, leave it as it is. |
 
-Then rebuild:
+`contact.phone` is also unset (`TODO_PHONE`) and is optional: no telephone line is shown without it.
+
+After any change to `site.config.json`, rebuild:
 
 ```bash
 node build.js
 ```
 
-The build prints a warning list for anything still unconfigured. **Nothing breaks while these are
-missing** — the site degrades on purpose:
+The build prints a warning for an unset email address, WhatsApp number, PayPal account or price.
+**Nothing breaks while a value is missing**; the site degrades on purpose:
 
+- No email → the footer links to the contact page and no email address is shown.
 - No price → the card shows "Price on request" and the button becomes "Request a quote".
 - No PayPal → pay buttons become "Request an invoice".
 - No WhatsApp number → every WhatsApp button links to the contact page instead.
-
-So you can deploy at any point and fill the gaps in as they are confirmed.
 
 ---
 
@@ -47,11 +47,11 @@ pre-filled PayPal payment page for that exact amount and currency. Payers can us
 balance or any major card — no PayPal account required to pay by card.
 
 ```json
-"paypal": { "mode": "paypalme", "payPalMeHandle": "VictoriaLawFirm" }
+"paypal": { "mode": "paypalme", "payPalMeHandle": "victorialawfirm" }
 ```
 
 To find the handle: log in to PayPal → **PayPal.Me** → the handle is the last part of the link
-(`paypal.me/VictoriaLawFirm` → `VictoriaLawFirm`).
+(`paypal.me/victorialawfirm` → `victorialawfirm`).
 
 ### `"sdk"` (PayPal Smart Buttons)
 

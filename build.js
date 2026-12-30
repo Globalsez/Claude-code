@@ -50,7 +50,7 @@ if (!waConfigured) warnings.push('contact.whatsapp is not set — WhatsApp butto
 
 function waLink(message) {
   if (!waConfigured) return '{{BASE}}contact.html';
-  const text = encodeURIComponent(message || cfg.contact.whatsappMessage || '');
+  const text = encodeURIComponent(message ?? cfg.contact.whatsappMessage ?? '');
   return `https://wa.me/${waNumber}${text ? `?text=${text}` : ''}`;
 }
 

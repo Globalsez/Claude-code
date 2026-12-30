@@ -1,5 +1,5 @@
 {
-  "_readme": "SINGLE SOURCE OF TRUTH. Edit this file, then run `node build.js`. Anything marked TODO must be filled in before going live.",
+  "_readme": "SINGLE SOURCE OF TRUTH. Edit this file, then run `node build.js`. A value starting with TODO is unset and is left off the site: contact.email and contact.phone are the only two.",
   "site": {
     "name": "Apostille Seychelles",
     "legalName": "Victoria Law Firm",
@@ -38,7 +38,7 @@
     "accountName": "Victoria Law Firm"
   },
   "pricing": {
-    "_note": "TODO: replace every null with the price currently quoted on the live site. null renders as 'Price on request' and disables that card's pay button.",
+    "_note": "Flat rate of USD 250 per document, set on each service's price. The $250 figures in src/pages/index.html and src/pages/pricing.html are typed by hand, so change those too. A price of null renders as 'Price on request' and disables that card's pay button.",
     "currency": "USD",
     "currencySymbol": "$",
     "note": "Prices are per document and include the Supreme Court apostille fee, express handling included. Courier, registry retrieval and drafting are quoted separately where applicable."
